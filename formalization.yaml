@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: 'JSP-000308: Unconditional Finiteness of Factorials Equal to Products of Smaller Factorials (Erdős
+    #373)'
+  description: 'Unconditional Lean 4 formalization of Erdős Problem #373 (JSP-000308): the set of nontrivial
+    solutions to n! = a_1! a_2! ... a_k! with n - 1 > a_1 >= ... >= a_k > 1 is finite, combining Florian
+    Luca''s reduction from the abc conjecture [Lu07] with OpenAI''s unconditional Lean 4 proof of the
+    abc conjecture.'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11D61
+  - 11B65
+  - 68V20
+sources:
+- title: On factorials which are products of factorials
+  authors:
+  - Florian Luca
+  type: paper
+  location: https://doi.org/10.1017/S0305004107000308
+  relationship: formalizes
+  note: Math. Proc. Cambridge Philos. Soc. 143(3) (2007), 533-542, Theorem 1.
+- title: The abc conjecture
+  authors:
+  - OpenAI
+  type: paper
+  location: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf
+  relationship: formalizes
+  note: OpenAI Math Release preprint, dated December 11, 2026, published December 12, 2026; unmodified
+    Apache-2.0 OAI.NumberTheory.ABC modules vendored from openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1.
+- title: 'Erdős Problem #373'
+  type: other
+  location: https://www.erdosproblems.com/373
+  relationship: background
+  note: Problem statement and bibliography.
+status:
+  scope: 'Complete unconditional proof matching FormalConjectures/ErdosProblems/373.lean verbatim (Erdos373.erdos_373
+    : S.Finite), plus tuple/multiset/list/upper-bound formulations and kernel verification of Hickerson''s
+    4 solutions.'
+  proof_commit: 82e2a97f8b4fd4302eb5e83f24fac67dcaea2860
+  toolchain: leanprover/lean4:v4.34.1
+  target_theorems:
+  - Erdos373.erdos_373
+  - JSP000308.ordered_tuple_solutions_finite
+  - JSP000308.multiset_solutions_finite
+  - JSP000308.exists_upper_bound
+  - JSP000308.four_le_ncard_S
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; all target theorems are kernel-checked
+      with zero sorry, zero custom axioms, and zero native_decide.
+review:
+  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0, standard
+    axioms only); independent maintainer review pending.
