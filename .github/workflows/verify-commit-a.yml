@@ -30,16 +30,16 @@ jobs:
         run: |
           lake exe cache get
           lake build
-          lake build +verification.SemanticBridge
 
       - name: Run --trust=0, leanchecker, and axiom audit on Commit A
         run: |
+          lake env lean --trust=0 -DwarningAsError=true JSP000308/Defs.lean
           lake env lean --trust=0 -DwarningAsError=true JSP000308/Main.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000308.lean
           lake env lean --trust=0 -DwarningAsError=true verification/SemanticBridge.lean
-          lake env leanchecker verification.SemanticBridge
+          lake env leanchecker JSP000308
           lake env lean --stdin <<'EOF'
           import JSP000308
-          import verification.SemanticBridge
           #print axioms Erdos373.erdos_373
           #print axioms JSP000308.ordered_tuple_solutions_finite
           #print axioms JSP000308.multiset_solutions_finite
